@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #e74c3c;
+            text-align: center;
+            border-bottom: 3px solid #e74c3c;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #3498db;
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+            margin-top: 30px;
+        }
+        h3 {
+            color: #27ae60;
+            margin-top: 25px;
+        }
+        .code-block {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Fira Code', 'Monaco', 'Cascadia Code', 'Roboto Mono', monospace;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            position: relative;
+            line-height: 1.6;
+        }
+        
+        .code-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57);
+            border-radius: 12px 12px 0 0;
+        }
+        
+        .code-block .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .code-block .code-title {
+            color: #ffd700;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .code-block .copy-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .code-block .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-1px);
+        }
+        
+        .code-block pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        .code-block .keyword {
+            color: #ff79c6;
+            font-weight: bold;
+        }
+        
+        .code-block .string {
+            color: #f1fa8c;
+        }
+        
+        .code-block .comment {
+            color: #6272a4;
+            font-style: italic;
+        }
+        
+        .code-block .function {
+            color: #50fa7b;
+        }
+        
+        .code-block .variable {
+            color: #8be9fd;
+        }
+        
+        .inline-code {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9em;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .method-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin: 20px 0;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        .parameter {
+            background-color: #e8f5e8;
+            padding: 10px;
+            border-left: 4px solid #27ae60;
+            margin: 10px 0;
+        }
+        .warning {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .info {
+            background-color: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        .toc {
+            background-color: #ecf0f1;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+        }
+        .toc ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .toc li {
+            margin: 5px 0;
+            padding: 5px 0;
+        }
+        .toc a {
+            text-decoration: none;
+            color: #3498db;
+        }
+        .toc a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>คู่มือการใช้งาน PostController</h1>
+        <p style="text-align: center; color: #7f8c8d; font-style: italic;">
+            เอกสารอธิบายการทำงานของ PostController.php ในระบบ Laravel
+        </p>
+
+        <!-- สารบัญ -->
+        <div class="toc">
+            <h3>📋 สารบัญ</h3>
+            <ul>
+                <li><a href="#overview">🔍 ภาพรวมของ PostController</a></li>
+                <li><a href="#structure">🏗️ โครงสร้างของ Controller</a></li>
+                <li><a href="#methods">📝 เมธอดต่างๆ ใน PostController</a></li>
+                <li><a href="#routes">🛣️ การกำหนด Routes</a></li>
+                <li><a href="#database">💾 การเชื่อมต่อฐานข้อมูล</a></li>
+                <li><a href="#usage">💡 ตัวอย่างการใช้งาน</a></li>
+            </ul>
+        </div>
+
+        <!-- ภาพรวม -->
+        <section id="overview">
+            <h2>🔍 ภาพรวมของ PostController</h2>
+            <p><strong>PostController</strong> เป็น Controller หลักที่ใช้จัดการระบบโพสต์ (Post) ในแอปพลิเคชัน Laravel โดยมีหน้าที่หลักในการ:</p>
+            <ul>
+                <li>📄 แสดงรายการโพสต์ทั้งหมด</li>
+                <li>➕ สร้างโพสต์ใหม่</li>
+                <li>💾 บันทึกโพสต์ลงฐานข้อมูล</li>
+                <li>📱 แสดงข้อความแจ้งเตือนและรายการโพสต์แบบแบ่งหน้า</li>
+            </ul>
+
+            <div class="info">
+                <strong>📍 ที่ตั้งไฟล์:</strong> <span class="inline-code">app/Http/Controllers/PostController.php</span>
+            </div>
+        </section>
+
+        <!-- โครงสร้าง -->
+        <section id="structure">
+            <h2>🏗️ โครงสร้างของ Controller</h2>
+            <div class="code-block">
+<div class="code-header">
+                    <span class="code-title">🏗️ PostController Structure</span>
+                    <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                </div>
+                <pre><code><span class="keyword">&lt;?php</span>
+
+<span class="keyword">namespace</span> <span class="function">App\Http\Controllers</span>;
+
+<span class="keyword">use</span> <span class="function">Illuminate\Http\Request</span>;
+<span class="keyword">use</span> <span class="function">App\Models\Post</span>;
+
+<span class="keyword">class</span> <span class="function">PostController</span> <span class="keyword">extends</span> <span class="function">Controller</span>
+{
+    <span class="comment">// เมธอดต่างๆ จะอยู่ที่นี่</span>
+}</code></pre>
+            </div>
+
+            <h3>📦 Dependencies ที่ใช้:</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Class</th>
+                        <th>หน้าที่</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="inline-code">Illuminate\Http\Request</span></td>
+                        <td>จัดการข้อมูลที่ส่งมาจาก HTTP Request</td>
+                    </tr>
+                    <tr>
+                        <td><span class="inline-code">App\Models\Post</span></td>
+                        <td>Model สำหรับจัดการข้อมูลโพสต์ในฐานข้อมูล</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- เมธอดต่างๆ -->
+        <section id="methods">
+            <h2>📝 เมธอดต่างๆ ใน PostController</h2>
+
+            <!-- index() method -->
+            <div class="method-card">
+                <h3>🏠 เมธอด index()</h3>
+                <p><strong>หน้าที่:</strong> แสดงหน้าแรกพร้อมรายการโพสต์ตัวอย่าง</p>
+                
+                <div class="code-block">
+<div class="code-header">
+                    <span class="code-title">📄 PostController::index()</span>
+                    <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                </div>
+                <pre><code><span class="keyword">public function</span> <span class="function">index</span>()
+{
+    <span class="variable">$posts</span> = [
+        [<span class="string">'id'</span> => <span class="string">1</span>, <span class="string">'title'</span> => <span class="string">'Laravel 8 is Released!'</span>, <span class="string">'posted_by'</span> => <span class="string">'Tania Rascia'</span>],
+        [<span class="string">'id'</span> => <span class="string">2</span>, <span class="string">'title'</span> => <span class="string">'The Road to Vue 3: Vite'</span>, <span class="string">'posted_by'</span> => <span class="string">'Lachlan Miller'</span>],
+        [<span class="string">'id'</span> => <span class="string">3</span>, <span class="string">'title'</span> => <span class="string">'The Road to Vue 3: Vue Router'</span>, <span class="string">'posted_by'</span> => <span class="string">'Lachlan Miller'</span>],
+        [<span class="string">'id'</span> => <span class="string">4</span>, <span class="string">'title'</span> => <span class="string">'The Road to Vue 3: Vue 3'</span>, <span class="string">'posted_by'</span> => <span class="string">'Lachlan Miller'</span>],
+    ];
+
+    <span class="keyword">return</span> <span class="function">view</span>(<span class="string">'home'</span>, [<span class="string">'posts'</span> => <span class="variable">$posts</span>]);
+}</code></pre>
+                </div>
+
+                <div class="parameter">
+                    <strong>📤 การส่งข้อมูล:</strong><br>
+                    • ส่งข้อมูลโพสต์ตัวอย่าง 4 รายการไปยัง View 'home'<br>
+                    • แต่ละโพสต์มี: ID, หัวข้อ (title), และผู้โพสต์ (posted_by)
+                </div>
+
+                <div class="warning">
+                    <strong>⚠️ หมายเหตุ:</strong> ขณะนี้ใช้ข้อมูลตัวอย่างแบบ Static ยังไม่ได้ดึงจากฐานข้อมูล
+                </div>
+            </div>
+
+            <!-- create() method -->
+            <div class="method-card">
+                <h3>➕ เมธอด create()</h3>
+                <p><strong>หน้าที่:</strong> แสดงหน้าฟอร์มสำหรับสร้างโพสต์ใหม่</p>
+                
+                <div class="code-block">
+<div class="code-header">
+                    <span class="code-title">➕ PostController::create()</span>
+                    <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                </div>
+                <pre><code><span class="keyword">public function</span> <span class="function">create</span>()
+{
+    <span class="keyword">return</span> <span class="function">view</span>(<span class="string">'create'</span>);
+}</code></pre>
+                </div>
+
+                <div class="parameter">
+                    <strong>📄 View:</strong> ส่งผู้ใช้ไปยังหน้า 'create.blade.php' เพื่อกรอกข้อมูลโพสต์ใหม่
+                </div>
+            </div>
+
+            <!-- store() method -->
+            <div class="method-card">
+                <h3>💾 เมธอด store(Request $request)</h3>
+                <p><strong>หน้าที่:</strong> รับข้อมูลจากฟอร์มและบันทึกโพสต์ใหม่ลงฐานข้อมูล</p>
+                
+                <div class="code-block">
+<div class="code-header">
+                    <span class="code-title">💾 PostController::store()</span>
+                    <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                </div>
+                <pre><code><span class="keyword">public function</span> <span class="function">store</span>(<span class="function">Request</span> <span class="variable">$request</span>)
+{
+    <span class="comment">// ตรวจสอบความถูกต้องของข้อมูล</span>
+    <span class="variable">$request</span>-><span class="function">validate</span>([
+        <span class="string">'title'</span> => <span class="string">'required|max:255'</span>,
+        <span class="string">'content'</span> => <span class="string">'required'</span>,
+        <span class="string">'posted_by'</span> => <span class="string">'required'</span>
+    ]);
+
+    <span class="comment">// สร้างโพสต์ใหม่ในฐานข้อมูล</span>
+    <span class="function">Post</span>::<span class="function">create</span>(<span class="variable">$request</span>-><span class="function">all</span>());
+
+    <span class="comment">// เปลี่ยนเส้นทางพร้อมข้อความแจ้งเตือน</span>
+    <span class="keyword">return</span> <span class="function">redirect</span>()-><span class="function">route</span>(<span class="string">'message'</span>)-><span class="function">with</span>(<span class="string">'success'</span>, <span class="string">'Post created successfully.'</span>);
+}</code></pre>
+                </div>
+
+                <h4>🔍 การตรวจสอบข้อมูล (Validation):</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ฟิลด์</th>
+                            <th>กฎการตรวจสอบ</th>
+                            <th>คำอธิบาย</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="inline-code">title</span></td>
+                            <td><span class="inline-code">required|max:255</span></td>
+                            <td>จำเป็นต้องกรอก และความยาวไม่เกิน 255 ตัวอักษร</td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">content</span></td>
+                            <td><span class="inline-code">required</span></td>
+                            <td>จำเป็นต้องกรอกเนื้อหาโพสต์</td>
+                        </tr>
+                        <tr>
+                            <td><span class="inline-code">posted_by</span></td>
+                            <td><span class="inline-code">required</span></td>
+                            <td>จำเป็นต้องระบุชื่อผู้โพสต์</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="parameter">
+                    <strong>📤 หลังจากบันทึกสำเร็จ:</strong><br>
+                    • เปลี่ยนเส้นทางไปยัง Route 'message'<br>
+                    • ส่งข้อความแจ้งเตือน "Post created successfully."
+                </div>
+            </div>
+
+            <!-- message() method -->
+            <div class="method-card">
+                <h3>📱 เมธอด message()</h3>
+                <p><strong>หน้าที่:</strong> แสดงหน้าข้อความพร้อมรายการโพสต์แบบแบ่งหน้า</p>
+                
+                <div class="code-block">
+<div class="code-header">
+                    <span class="code-title">📱 PostController::message()</span>
+                    <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                </div>
+                <pre><code><span class="keyword">public function</span> <span class="function">message</span>()
+{
+    <span class="comment">// ดึงโพสต์จากฐานข้อมูลแบบแบ่งหน้า</span>
+    <span class="variable">$posts</span> = <span class="function">Post</span>::<span class="function">paginate</span>(<span class="string">1</span>);
+    <span class="keyword">return</span> <span class="function">view</span>(<span class="string">'message'</span>, <span class="function">compact</span>(<span class="string">'posts'</span>));
+}</code></pre>
+                </div>
+
+                <div class="parameter">
+                    <strong>📊 การแบ่งหน้า:</strong><br>
+                    • แสดงโพสต์ 1 รายการต่อหน้า<br>
+                    • ใช้ Laravel Pagination สำหรับจัดการการแบ่งหน้า<br>
+                    • ส่งข้อมูลไปยัง View 'message'
+                </div>
+            </div>
+        </section>
+
+        <!-- Routes -->
+        <section id="routes">
+            <h2>🛣️ การกำหนด Routes</h2>
+            <p>เพื่อให้ PostController ทำงานได้ ต้องกำหนด Routes ในไฟล์ <span class="inline-code">routes/web.php</span>:</p>
+            
+            <div class="code-block">
+<div class="code-header">
+                    <span class="code-title">🛣️ Routes Configuration</span>
+                    <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                </div>
+                <pre><code><span class="comment">// routes/web.php</span>
+<span class="function">Route</span>::<span class="function">get</span>(<span class="string">'/'</span>, [<span class="function">PostController</span>::<span class="keyword">class</span>, <span class="string">'index'</span>])-><span class="function">name</span>(<span class="string">'home'</span>);
+<span class="function">Route</span>::<span class="function">get</span>(<span class="string">'/create'</span>, [<span class="function">PostController</span>::<span class="keyword">class</span>, <span class="string">'create'</span>])-><span class="function">name</span>(<span class="string">'create'</span>);
+<span class="function">Route</span>::<span class="function">post</span>(<span class="string">'/store'</span>, [<span class="function">PostController</span>::<span class="keyword">class</span>, <span class="string">'store'</span>])-><span class="function">name</span>(<span class="string">'store'</span>);
+<span class="function">Route</span>::<span class="function">get</span>(<span class="string">'/message'</span>, [<span class="function">PostController</span>::<span class="keyword">class</span>, <span class="string">'message'</span>])-><span class="function">name</span>(<span class="string">'message'</span>);</code></pre>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>HTTP Method</th>
+                        <th>URL</th>
+                        <th>Route Name</th>
+                        <th>Controller Method</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>GET</td>
+                        <td>/</td>
+                        <td>home</td>
+                        <td>index()</td>
+                    </tr>
+                    <tr>
+                        <td>GET</td>
+                        <td>/create</td>
+                        <td>create</td>
+                        <td>create()</td>
+                    </tr>
+                    <tr>
+                        <td>POST</td>
+                        <td>/store</td>
+                        <td>store</td>
+                        <td>store()</td>
+                    </tr>
+                    <tr>
+                        <td>GET</td>
+                        <td>/message</td>
+                        <td>message</td>
+                        <td>message()</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Database -->
+        <section id="database">
+            <h2>💾 การเชื่อมต่อฐานข้อมูล</h2>
+            <p>PostController ใช้งานร่วมกับ <strong>Post Model</strong> ที่มีการกำหนดดังนี้:</p>
+            
+            <div class="code-block">
+<div class="code-header">
+                    <span class="code-title">🗃️ Post Model</span>
+                    <button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>
+                </div>
+                <pre><code><span class="keyword">class</span> <span class="function">Post</span> <span class="keyword">extends</span> <span class="function">Model</span>
+{
+    <span class="comment">// กำหนดฟิลด์ที่สามารถ Mass Assignment ได้</span>
+    <span class="keyword">protected</span> <span class="variable">$fillable</span> = [<span class="string">'title'</span>, <span class="string">'content'</span>, <span class="string">'posted_by'</span>];
+}</code></pre>
+            </div>
+
+            <h3>🗃️ โครงสร้างตารางฐานข้อมูล posts:</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ชื่อฟิลด์</th>
+                        <th>ประเภทข้อมูล</th>
+                        <th>คำอธิบาย</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>id</td>
+                        <td>bigint</td>
+                        <td>Primary Key (Auto Increment)</td>
+                    </tr>
+                    <tr>
+                        <td>title</td>
+                        <td>varchar(255)</td>
+                        <td>หัวข้อโพสต์</td>
+                    </tr>
+                    <tr>
+                        <td>content</td>
+                        <td>text</td>
+                        <td>เนื้อหาโพสต์</td>
+                    </tr>
+                    <tr>
+                        <td>posted_by</td>
+                        <td>varchar(255)</td>
+                        <td>ชื่อผู้โพสต์</td>
+                    </tr>
+                    <tr>
+                        <td>created_at</td>
+                        <td>timestamp</td>
+                        <td>วันที่สร้าง</td>
+                    </tr>
+                    <tr>
+                        <td>updated_at</td>
+                        <td>timestamp</td>
+                        <td>วันที่แก้ไขล่าสุด</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Usage Examples -->
+        <section id="usage">
+            <h2>💡 ตัวอย่างการใช้งาน</h2>
+            
+            <h3>🔄 Flow การทำงานของระบบ:</h3>
+            <ol>
+                <li><strong>หน้าแรก:</strong> ผู้ใช้เข้าถึง URL "/" → เรียก <span class="inline-code">index()</span> → แสดงหน้า home พร้อมโพสต์ตัวอย่าง</li>
+                <li><strong>สร้างโพสต์:</strong> คลิกลิงก์ "สร้างโพสต์" → เรียก <span class="inline-code">create()</span> → แสดงฟอร์มกรอกข้อมูล</li>
+                <li><strong>บันทึกโพสต์:</strong> กรอกข้อมูลและ Submit → เรียก <span class="inline-code">store()</span> → ตรวจสอบข้อมูล → บันทึกลงฐานข้อมูล</li>
+                <li><strong>แสดงผลลัพธ์:</strong> หลังบันทึกสำเร็จ → เรียก <span class="inline-code">message()</span> → แสดงรายการโพสต์แบบแบ่งหน้า</li>
+            </ol>
+
+            <div class="info">
+                <strong>💼 การใช้งานในโปรเจคจริง:</strong><br>
+                • เหมาะสำหรับระบบบล็อก, ฟอรัม, หรือระบบข่าวสาร<br>
+                • สามารถขยายเพิ่มฟังก์ชัน แก้ไข, ลบ, ค้นหาโพสต์ได้<br>
+                • รองรับการทำงานแบบ RESTful API
+            </div>
+        </section>
+
+        <hr style="margin: 40px 0; border: none; border-top: 2px solid #ecf0f1;">
+        
+        <footer style="text-align: center; color: #7f8c8d; font-size: 14px;">
+            <p>📄 เอกสารนี้สร้างขึ้นเพื่ออธิบายการทำงานของ PostController.php</p>
+            <p>🗓️ สร้างเมื่อ: {{ date('d/m/Y H:i:s') }}</p>
+            <p>🔧 สำหรับ Laravel Framework</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript สำหรับการคัดลอกโค้ดและ UX ที่ดีขึ้น -->
+    <script>
+        // ฟังก์ชันสำหรับคัดลอกโค้ด
+        function copyCode(button) {
+            const codeBlock = button.closest('.code-block');
+            const code = codeBlock.querySelector('pre code');
+            const text = code.textContent || code.innerText;
+            
+            // สร้าง textarea ชั่วคราวเพื่อคัดลอก
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            
+            // แสดงการแจ้งเตือน
+            button.innerHTML = '✅ Copied!';
+            button.style.background = 'rgba(76, 175, 80, 0.3)';
+            
+            setTimeout(() => {
+                button.innerHTML = '📋 Copy';
+                button.style.background = 'rgba(255, 255, 255, 0.1)';
+            }, 2000);
+        }
+        
+        // เพิ่ม smooth scrolling สำหรับลิงก์ในสารบัญ
+        document.querySelectorAll('.toc a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // เพิ่ม loading animation เมื่อโหลดหน้า
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease-in-out';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+        
+        // เพิ่ม hover effect สำหรับ method cards
+        document.querySelectorAll('.method-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-2px)';
+                this.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
+                this.style.transition = 'all 0.3s ease';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = 'none';
+            });
+        });
+        
+        // เพิ่ม progress indicator สำหรับการอ่าน
+        window.addEventListener('scroll', function() {
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            
+            // สร้าง progress bar หากยังไม่มี
+            let progressBar = document.getElementById('reading-progress');
+            if (!progressBar) {
+                progressBar = document.createElement('div');
+                progressBar.id = 'reading-progress';
+                progressBar.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: ${scrollPercent}%;
+                    height: 4px;
+                    background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1);
+                    z-index: 9999;
+                    transition: width 0.1s ease;
+                `;
+                document.body.appendChild(progressBar);
+            } else {
+                progressBar.style.width = scrollPercent + '%';
+            }
+        });
+    </script>
+</body>
+</html>
